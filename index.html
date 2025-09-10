@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA 2026 - Simulateur Complet</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏆 FIFA 2026 - Simulation Complète</h1>
+            <p>Qualifications réalistes + Coupe du Monde finale</p>
+        </header>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="globalProgress"></div>
+            <span class="progress-text" id="progressText">Équipes qualifiées: <span id="qualifiedCount">3</span>/48</span>
+        </div>
+
+        <div class="hosts-section">
+            <h3>🏠 Équipes Hôtes - Déjà Qualifiées</h3>
+            <div class="host-teams">
+                <span class="host-badge">🇨🇦 Canada</span>
+                <span class="host-badge">🇲🇽 Mexico</span>
+                <span class="host-badge">🇺🇸 États-Unis</span>
+            </div>
+        </div>
+
+        <div class="confederation-grid">
+            <div class="confederation" data-conf="uefa">
+                <h2>🇪🇺 UEFA - Europe</h2>
+                <div class="conf-progress">
+                    <div class="progress-bar-small">
+                        <div class="progress-fill-small" style="width: 0%"></div>
+                    </div>
+                    <span class="qualified-count">0 / 16 qualifiés</span>
+                </div>
+                <button class="btn-primary" onclick="openQualifications('uefa')">Simuler les qualifications</button>
+            </div>
+
+            <div class="confederation" data-conf="conmebol">
+                <h2>🇧🇷 CONMEBOL - Amérique du Sud</h2>
+                <div class="conf-progress">
+                    <div class="progress-bar-small">
+                        <div class="progress-fill-small" style="width: 100%"></div>
+                    </div>
+                    <span class="qualified-count">6 / 6 qualifiés</span>
+                </div>
+                <button class="btn-success" onclick="openQualifications('conmebol')">Voir les résultats</button>
+            </div>
+
+            <div class="confederation" data-conf="concacaf">
+                <h2>🌎 CONCACAF - Amérique du Nord</h2>
+                <div class="conf-progress">
+                    <div class="progress-bar-small">
+                        <div class="progress-fill-small" style="width: 50%"></div>
+                    </div>
+                    <span class="qualified-count">3 / 6 qualifiés</span>
+                </div>
+                <button class="btn-primary" onclick="openQualifications('concacaf')">Continuer les qualifications</button>
+            </div>
+
+            <div class="confederation" data-conf="afc">
+                <h2>🇯🇵 AFC - Asie</h2>
+                <div class="conf-progress">
+                    <div class="progress-bar-small">
+                        <div class="progress-fill-small" style="width: 75%"></div>
+                    </div>
+                    <span class="qualified-count">6 / 8 qualifiés</span>
+                </div>
+                <button class="btn-primary" onclick="openQualifications('afc')">Simuler les qualifications</button>
+            </div>
+
+            <div class="confederation" data-conf="caf">
+                <h2>🌍 CAF - Afrique</h2>
+                <div class="conf-progress">
+                    <div class="progress-bar-small">
+                        <div class="progress-fill-small" style="width: 20%"></div>
+                    </div>
+                    <span class="qualified-count">2 / 9 qualifiés</span>
+                </div>
+                <button class="btn-primary" onclick="openQualifications('caf')">Simuler les qualifications</button>
+            </div>
+
+            <div class="confederation" data-conf="ofc">
+                <h2>🇳🇿 OFC - Océanie</h2>
+                <div class="conf-progress">
+                    <div class="progress-bar-small">
+                        <div class="progress-fill-small" style="width: 100%"></div>
+                    </div>
+                    <span class="qualified-count">1 / 1 qualifié</span>
+                </div>
+                <button class="btn-success" onclick="openQualifications('ofc')">Voir les résultats</button>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn-simulate" onclick="simulateAll()">🎲 Simuler toutes les qualifications</button>
+            <button class="btn-reset" onclick="resetAll()">🔄 Reset complet</button>
+            <button class="btn-worldcup" onclick="startWorldCup()" id="worldCupBtn" disabled>🏆 Commencer la Coupe du Monde</button>
+        </div>
+    </div>
+
+    <!-- Modal pour les qualifications -->
+    <div id="qualificationModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
